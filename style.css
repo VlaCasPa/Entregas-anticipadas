@@ -28,7 +28,7 @@ body, html {
 
 /* Filtro Satélite Tenue para resaltar cerramientos sobre las calles de Lima */
 .mapa-google-satelite-tenue {
- filter: brightness(1.08) contrast(0.88) saturate(0.75);
+ filter: brightness(1.08) contrast(0.90) saturate(0.95);
 }
 
 /* --- Selector de Mapa Base (Estilo Portal AVP) --- */
