@@ -22,6 +22,8 @@ const STORAGE_KEY_DISCLAIMER = "ccm2l_entregas_anticipadas_disclaimer_accepted_v
 
 let usuarioActualGlobal = null;
 let map = null;
+let capaMapaGris = null;
+let capaMapaSatelite = null;
 let grupoPoligonos = null;
 let grupoMarcadoresIDs = null;
 let grupoLineasMetro = null;
@@ -175,13 +177,23 @@ function inicializarEstructuraMapaSiEsNecesario() {
 
     map = L.map('map').setView([-12.055, -77.050], 11);  
 
-    L.tileLayer('http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {  
-     maxZoom: 20,  
-     subdomains: ['mt0','mt1','mt2','mt3'],  
-     attribution: '&copy; Google',  
-     opacity: 0.65,  
-     className: 'mapa-google-gris'  
-    }).addTo(map);  
+    // Capa 1: Google Maps Gris Tenue (Por defecto)
+    capaMapaGris = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {  
+        maxZoom: 20,  
+        subdomains: ['mt0','mt1','mt2','mt3'],  
+        attribution: '&copy; Google',  
+        opacity: 0.65,  
+        className: 'mapa-google-gris'  
+    }).addTo(map);
+
+    // Capa 2: Google Maps Satélite Híbrido Tenue (lyrs=y muestra imagen satelital + nombres de calles)
+    capaMapaSatelite = L.tileLayer('https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0','mt1','mt2','mt3'],
+        attribution: '&copy; Google Satellite',
+        opacity: 0.55,
+        className: 'mapa-google-satelite-tenue'
+    });
 
     grupoPoligonos = L.featureGroup().addTo(map);  
     grupoMarcadoresIDs = L.featureGroup().addTo(map);  
@@ -189,6 +201,30 @@ function inicializarEstructuraMapaSiEsNecesario() {
 
     cargarDatosYMapaInicial();
 }
+
+// Función para alternar entre Mapa Gris y Satélite Tenue
+window.cambiarCapaBase = function(modo) {
+    if (!map || !capaMapaGris || !capaMapaSatelite) return;
+
+    const btnGris = document.getElementById('btn-mapa-gris');
+    const btnSatelite = document.getElementById('btn-mapa-satelite');
+
+    if (modo === 'satelite') {
+        if (map.hasLayer(capaMapaGris)) map.removeLayer(capaMapaGris);
+        if (!map.hasLayer(capaMapaSatelite)) capaMapaSatelite.addTo(map);
+        capaMapaSatelite.bringToBack();
+
+        if (btnGris) btnGris.classList.remove('active');
+        if (btnSatelite) btnSatelite.classList.add('active');
+    } else {
+        if (map.hasLayer(capaMapaSatelite)) map.removeLayer(capaMapaSatelite);
+        if (!map.hasLayer(capaMapaGris)) capaMapaGris.addTo(map);
+        capaMapaGris.bringToBack();
+
+        if (btnSatelite) btnSatelite.classList.remove('active');
+        if (btnGris) btnGris.classList.add('active');
+    }
+};
 
 function obtenerGrosorLineaMetro() {
     let zoom = map ? map.getZoom() : 11;
@@ -306,7 +342,6 @@ function actualizarDashboardYMapa(csvData, geojsonData, filtroEstado) {
      if (!estructurasUnicasMap.has(idNorm)) {
        let keys = Object.keys(item);
        let valColD = item[keys[3]] ? item[keys[3]].trim().toLowerCase() : ""; 
-       // Lectura robusta de la Columna L "Transito" (índice 11 o búsqueda por nombre normalizado)
        let valTransito = "";
        keys.forEach(k => {
            if (k.toLowerCase().includes("transito") || k.toLowerCase().includes("tránsito")) {
