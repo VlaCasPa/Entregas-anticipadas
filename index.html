@@ -81,6 +81,12 @@
    <div id="seccion-mapa">
      <div id="map"></div>
 
+     <!-- Selector de Capa Base (Estilo Portal AVP) -->
+     <div id="selector-mapa-base">
+       <button id="btn-mapa-gris" class="btn-capa-base active" onclick="cambiarCapaBase('gris')">Mapa Gris</button>
+       <button id="btn-mapa-satelite" class="btn-capa-base" onclick="cambiarCapaBase('satelite')">Satélite</button>
+     </div>
+
      <!-- Contenedor Inferior Izquierdo: Marca de agua y botones -->
      <div id="panel-acciones-izquierda">
        <div id="marca-agua">Desarrollado por Vladimir Casas</div>
@@ -178,7 +184,7 @@
 
      <!-- CUERPO 3: Tabla de Registros -->
      <div class="panel-seccion-bloque table-flex-grow">
-       <div class="tabla-header-titulo">Registro de Estructuras y VigENCIAS</div>
+       <div class="tabla-header-titulo">Registro de Estructuras y Vigencias</div>
        <div id="contenedor-tabla">
          <div class="table-responsive">
            <table id="tabla-estructuras">
