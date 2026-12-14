@@ -9,7 +9,7 @@ body, html {
 }
 
 #seccion-mapa {
- flex: 2; position: relative; height: 100%; width: 100%; z-index: 1;
+ flex: 2; position: relative; height: 100%; width: 100%; z-index: 1; background-color: #ffffff;
 }
 
 #seccion-panel-derecho {
@@ -19,11 +19,58 @@ body, html {
 }
 
 #map {
- position: absolute; top: 0; left: 0; height: 100%; width: 100%; z-index: 1;
+ position: absolute; top: 0; left: 0; height: 100%; width: 100%; z-index: 1; background-color: #ffffff;
 }
 
 .mapa-google-gris {
  filter: grayscale(100%) brightness(1.05) contrast(0.9);
+}
+
+/* Filtro Satélite Tenue para resaltar cerramientos sobre las calles de Lima */
+.mapa-google-satelite-tenue {
+ filter: brightness(1.08) contrast(0.88) saturate(0.75);
+}
+
+/* --- Selector de Mapa Base (Estilo Portal AVP) --- */
+#selector-mapa-base {
+ position: absolute;
+ top: 15px;
+ right: 15px;
+ z-index: 1000;
+ background-color: #0f172a;
+ padding: 4px;
+ border-radius: 10px;
+ display: flex;
+ align-items: center;
+ gap: 4px;
+ box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+ border: 1px solid #334155;
+}
+
+.btn-capa-base {
+ font-family: 'Inter', sans-serif;
+ font-size: 11px;
+ font-weight: 600;
+ padding: 6px 12px;
+ border: none;
+ border-radius: 7px;
+ cursor: pointer;
+ background-color: transparent;
+ color: #e2e8f0;
+ transition: all 0.2s ease;
+ white-space: nowrap;
+}
+
+.btn-capa-base:hover:not(.active) {
+ color: #ffffff;
+ background-color: rgba(255, 255, 255, 0.08);
+}
+
+.btn-capa-base.active {
+ background-color: #38bdf8;
+ color: #0f172a;
+ font-weight: 700;
+ box-shadow: 0 2px 6px rgba(56, 189, 248, 0.4);
 }
 
 /* --- Personalización de Popups Leaflet --- */
@@ -39,7 +86,7 @@ body, html {
 
 /* --- Título Principal Superior Centrado (Versión Web) --- */
 #titulo-principal {
- position: absolute; top: 15px; left: 50%; transform: translateX(-50%); z-index: 1000;
+ position: absolute; top: 15px; left: 33.33%; transform: translateX(-50%); z-index: 1000;
  background-color: rgba(255, 255, 255, 0.95); padding: 9px 18px; border-radius: 8px;
  font-size: 13px; font-weight: 700; color: #111827;
  box-shadow: 0 4px 12px rgba(0,0,0,0.12); border-bottom: 3px solid #2563EB;
@@ -289,6 +336,19 @@ tr.fila-seleccionada { background-color: #fde047 !important; font-weight: 700 !i
    order: 3; height: 52vh !important; width: 100%; position: relative; flex: unset !important; margin-bottom: 4px;
  }
  #map { height: 100% !important; width: 100% !important; position: absolute !important; }
+
+ /* Ajuste móvil del selector Mapa Gris / Satélite */
+ #selector-mapa-base {
+   top: 8px;
+   right: 8px;
+   padding: 3px;
+   border-radius: 8px;
+ }
+ .btn-capa-base {
+   font-size: 9px;
+   padding: 4px 8px;
+   border-radius: 5px;
+ }
 
  #seccion-panel-derecho {
    order: 4; height: auto !important; min-height: 45vh; width: 100%; border-left: none;
